@@ -6,36 +6,28 @@ signed main() {
     cin.tie(NULL);
     string s;
     cin>>s;
+    int n=s.size();
+    vector<int>dp(n+1,0);
+    dp[0]=1;
     stack<int>st;
-    int n=s.size(); 
-    set<int>myset;
-    for(int i=0;i<n;i++){
+    for(int i=1;i<=n;i++){
         if(s[i]=='('){
             st.push(i);
-        }else if(!st.empty()){
-            int k=st.top();
-            myset.insert(k);
-            myset.insert(i);
-            st.pop();
-        }
-    }
-    string ans="";
-    for(auto it:myset){
-        ans+=s[it];
-    }
-    int res=0;
-    int val=0;
-    stack<char>st1;
-    for(auto it:ans){
-        if(it=='('){
-            st.push(it);
-            val++;
         }else{
-            st.pop();
-            if(st.empty())res++;
+            if(!st.empty()){
+                continue;
+            }else{
+                int idx=st.top();
+                int len=i-idx+1;
+                dp[]
+            }
         }
     }
-    if(res==0)res=1;
-    cout<<val<<" "<<res<<endl;
+    for(int i=n;i>=0;i--){
+        if(dp[i]!=dp[i-1]){
+            cout<<i-1<<" "<<dp[i-1]<<endl;
+            break;
+        }
+    }
     return 0;
 }
